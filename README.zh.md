@@ -147,6 +147,14 @@ Plugins 页的配置页会列出本插件发起的 Pi 会话：
 
 -----
 
+## 从 GitHub 安装
+
+```sh
+dsh plugin --profile <profile> add git+https://github.com/boomzikazita/dsh-subagent-pi.git
+```
+
+装好后用 `delegate_pi` 派活；能力与配置见下节。
+
 ## 本地加固版（2026-12-19，DSH 0.3.0-rc.4）
 
 本仓库是 [wyf0931/dsh-subagent-pi](https://github.com/wyf0931/dsh-subagent-pi) `db1ef4a`（0.4.1）的加固分叉，沿用 MIT 许可与原作者结构，按官方 `@deepseek-ai/dsh-subagent-codex` 的设计纪律改了四处：
