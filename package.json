@@ -1,6 +1,6 @@
 {
   "name": "@boomzzzzzz/dsh-subagent-pi",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Pi coding agent as a DSH subagent provider, hardened: shared subprocess seam (credential scrubbing + managed-range termination), explicit no-autonomy approval policy, fixed failure taxonomy. Fork of wyf0931/dsh-subagent-pi.",
   "keywords": [
     "dsh",

@@ -7,7 +7,7 @@
  * @module dsh-subagent-pi/client
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-subagent-pi',
+  id: '@boomzzzzzz/dsh-subagent-pi',
   factory(require) {
     const React = require('react')
     const h = React.createElement
