@@ -172,6 +172,32 @@ dsh plugin --profile <profile> add git+https://github.com/boomzikazita/dsh-subag
 
 配置字段：`providerName`(pi) / `piPath`(pi) / `agentDir` / `sessionDir` / `approve`(false) / `disposeGraceMs`(3000) / `model` / `thinking` / `excludeTools` / `timeout`。
 
+### 与上游差异（wyf0931/dsh-subagent-pi@db1ef4a）
+
+上游 0.4.1 的骨架、Pi RPC 适配、续聊与答案选择逻辑全部保留，只改「无人值守时由谁做决定」的部分：
+
+| 维度 | 上游 | 本仓库 | 为什么 |
+|---|---|---|---|
+| 子进程 | `node:child_process.spawn` + `process.env` | `ctx.subprocess` seam | 父环境先剥凭据形状变量，终止走共享 managed-range，与官方 codex 提供方同一条路径 |
+| 环境变量 | 无策略 | `denyAmbientEnv: true` + `envKeep` 白名单，其余墓碑剔除 | seam 只按名字剥 `KEY/TOKEN/SECRET/PASSWORD`，实测漏掉 `CALDAV_PASS`、`XHS_COOKIE` |
+| PATH | 继承主机 | 层里固定 `/usr/local/bin:/usr/bin:/bin` | 子进程无法顺着 `~/.dsh/scripts` 之类私有目录反向读文件 |
+| 项目信任 | `approve` 默认 `true`（传 `--approve`） | 默认 `false` | 无人值守的子体不该信任它没有作者权的项目文件 |
+| 终止宽限 | 写死 2000ms | `disposeGraceMs` 配置，默认 3000ms | 与官方默认一致，可按机器调 |
+| 失败分类 | 6 类 | 10 类，补 `access-policy` / `service` / `invalid-result` / `process` | 诊断面固定，模型不吃原始错误文本 |
+
+**实测对照**（本机 DSH 0.3.0-rc.4 / node 24.24.0 / pi 1.10.0）
+
+| 检查 | 上游基线 | 本仓库 |
+|---|---|---|
+| 子进程环境变量数 | 75 | **18** |
+| 含 `CALDAV_PASS`、`XHS_COOKIE` 等凭据/身份变量 | 57 个 | **0** |
+| `DSH_*` 变量 | 0（由 seam 剥离） | 0 |
+| `PATH` 是否含私有脚本目录 | 含 | 不含 |
+| `PATH`/`HOME` 保留、pi 正常起进程 | 是 | 是（`node`、`bash` 均可解析） |
+| `delegate_pi` 通道 / 续聊 | 通过 | 通过 |
+
+**边界说明**：`PI_SESSION_FILE` 等 `PI_*` 变量由 pi 自己的 bash 工具注入（值是其自身会话文件路径、模型名、UUID），不含凭据。要彻底关闭需在 pi 侧设 `exposeSessionEnvironment: false`，不在本插件的 env 控制范围内。
+
 构建与验证：
 
 ```bash

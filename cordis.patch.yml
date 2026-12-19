@@ -4,7 +4,7 @@
 # a deadline, and the managed-range grace.
 - insert:
     - id: subagent-pi
-      name: dsh-subagent-pi
+      name: '@boomzzzzzz/dsh-subagent-pi'
       config:
         piPath: /home/boom/.local/bin/pi
         approve: false
@@ -13,4 +13,4 @@
         env:
           PATH: /usr/local/bin:/usr/bin:/bin
     - id: tool-subagent-pi
-      name: dsh-subagent-pi/tool
+      name: '@boomzzzzzz/dsh-subagent-pi/tool'
