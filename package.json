@@ -1,0 +1,94 @@
+{
+  "name": "dsh-subagent-pi",
+  "version": "0.1.0",
+  "description": "Pi coding agent as a DSH subagent provider, hardened: shared subprocess seam (credential scrubbing + managed-range termination), explicit no-autonomy approval policy, fixed failure taxonomy. Fork of wyf0931/dsh-subagent-pi.",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "bundle",
+    "pi",
+    "coding-agent",
+    "subagent",
+    "rpc"
+  ],
+  "license": "MIT",
+  "author": "local",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./tool": {
+      "types": "./lib/types/tool.d.ts",
+      "default": "./lib/tool.js"
+    },
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon.svg": "./icon.svg",
+    "./tool/locale/*.json": "./tool/locale/*.json",
+    "./tool/icon.svg": "./tool/icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "tool",
+    "README.md",
+    "README.zh.md"
+  ],
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "^0.3.0-rc.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsdown",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf lib *.tsbuildinfo"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.2.1",
+    "@deepseek-ai/dsh-brand": "^0.3.0-rc.3",
+    "@deepseek-ai/dsh-llm": "^0.3.0-rc.3",
+    "@deepseek-ai/dsh-session": "^0.3.0-rc.3",
+    "@deepseek-ai/dsh-subagent": "^0.3.0-rc.3",
+    "@deepseek-ai/dsh-timeout": "^0.3.0-rc.3",
+    "@deepseek-ai/dsh-tools": "^0.3.0-rc.3",
+    "@deepseek-ai/schemastery": "^3.20.1",
+    "@deepseek-ai/dsh-subprocess": "^0.3.0-rc.4"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "~4.2.1",
+    "@deepseek-ai/dsh-brand": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-session": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-subagent": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-timeout": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.3",
+    "@deepseek-ai/schemastery": "~3.20.1",
+    "@types/node": "^24.19.5",
+    "tsdown": "^0.22.2",
+    "typescript": "~5.7.0",
+    "vitest": "^3.0.0",
+    "@deepseek-ai/dsh-subprocess": "0.3.0-rc.4"
+  }
+}

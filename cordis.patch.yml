@@ -1,0 +1,16 @@
+# dsh-subagent-pi bundle layer: inserts the Pi provider and its delegation tool.
+# Pinned here so an unattended child cannot inherit decisions it should not make:
+# the executable, a minimal PATH (no private script dirs), no project trust,
+# a deadline, and the managed-range grace.
+- insert:
+    - id: subagent-pi
+      name: dsh-subagent-pi
+      config:
+        piPath: /home/boom/.local/bin/pi
+        approve: false
+        timeout: 30m
+        disposeGraceMs: 3000
+        env:
+          PATH: /usr/local/bin:/usr/bin:/bin
+    - id: tool-subagent-pi
+      name: dsh-subagent-pi/tool
