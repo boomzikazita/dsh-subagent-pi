@@ -32,7 +32,7 @@ dsh plugin --profile <profile> add /absolute/path/to/dsh-subagent-pi
 也可以用 Plugins 页面安装该目录。若 profile 不热加载插件，重启 DSH；之后模型即可
 调用 `delegate_pi`。
 
-要求 DSH **0.3.0-rc.3** 或更高的 0.3.x 版本，以及该版本自带的 Node.js 运行时
+要求 DSH **0.4.0-rc.2** 或更高的 0.4.x 版本，以及该版本自带的 Node.js 运行时
 （**^24.22.3 || >=26.13.1**）。
 
 要求：`PATH` 上有 Pi CLI **1.10.x**（已按 1.10.0 验证），或用 `piPath` 指定；运行 DSH
